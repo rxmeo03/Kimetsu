@@ -1,0 +1,33 @@
+
+name: Kimetsu CI
+
+on:
+  pull_request:
+    branches:
+      - develop
+  push:
+    branches:
+      - develop
+
+jobs:
+  validate:
+    name: Validate Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check required files
+        run: |
+          test -s index.html
+          test -s css/style.css
+          test -s js/script.js
+
+      - name: Check JavaScript syntax
+        run: node --check js/script.js
